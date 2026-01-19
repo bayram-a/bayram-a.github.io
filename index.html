@@ -1,82 +1,765 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mein Portfolio</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio von Aybullah Bayram – IT-Enthusiast und angehender Fachinformatiker mit Schwerpunkten in Softwareentwicklung, IT-Security und IoT."
+    />
+    <title>Portfolio Bayram</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+      /* Dunkles Farbschema */
+      :root {
+        --bg-color: #0d1117;
+        --text-color: #c9d1d9;
+        --accent-color: #58a6ff;
+        --card-bg: #161b22;
+        --border-color: #30363d;
+        --hover-bg: #21262d;
+        --gray-color: #8b949e;
+        --border-radius: 6px;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 2.5rem;
+        color: var(--text-color);
+        position: relative;
+        display: block;
+        padding-bottom: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 3px;
+        background-color: var(--accent-color);
+        border-radius: 2px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background-color: var(--accent-color);
+        color: white;
+        border-radius: var(--border-radius);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background-color: #4a8fd8;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+      }
+
+      /* Header & Navigation */
+      header {
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border-color);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: var(--text-color);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.8rem;
+      }
+
+      .nav-links a {
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--text-color);
+        cursor: pointer;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding-top: 140px;
+        text-align: center;
+        background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+        margin-bottom: 0.8rem;
+        color: var(--accent-color);
+      }
+
+      .hero h2 {
+        font-size: 1.5rem;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        color: var(--gray-color);
+        max-width: 700px;
+        margin: 0 auto 2rem;
+      }
+
+      /* Über mich */
+      #about {
+        background-color: var(--bg-color);
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-img {
+        width: 100%;
+        max-width: 250px;
+        border-radius: 50%;
+        border: 3px solid var(--border-color);
+        justify-self: center;
+        box-shadow: 0 4px 12px rgba(88, 166, 255, 0.2);
+      }
+
+      .about-text p {
+        margin-bottom: 1.2rem;
+        color: var(--gray-color);
+      }
+
+      /* Ausbildung */
+      .education-section {
+        background-color: var(--card-bg);
+      }
+
+      .education-item {
+        background-color: var(--bg-color);
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        border-left: 4px solid var(--accent-color);
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      .education-year {
+        font-weight: 600;
+        color: var(--accent-color);
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      .education-details h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-color);
+      }
+
+      .education-details p {
+        color: var(--gray-color);
+      }
+
+      /* Skills */
+      #skills {
+        background-color: var(--bg-color);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .skill-category {
+        background-color: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+
+      .skill-category:hover {
+        border-color: var(--accent-color);
+        transform: translateY(-5px);
+      }
+
+      .skill-category h3 {
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .skill-list {
+        list-style: none;
+      }
+
+      .skill-item {
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        color: var(--gray-color);
+      }
+
+      .skill-item i {
+        color: var(--accent-color);
+        margin-right: 10px;
+        font-size: 0.9rem;
+      }
+
+      /* Projekte */
+      #projects {
+        background-color: var(--card-bg);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        background-color: var(--bg-color);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+
+      .project-card:hover {
+        box-shadow: 0 10px 25px rgba(88, 166, 255, 0.2);
+        transform: translateY(-5px);
+        border-color: var(--accent-color);
+      }
+
+      .project-img {
+        height: 160px;
+        background-color: var(--hover-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-color);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .project-content {
+        padding: 1.2rem;
+      }
+
+      .project-content h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+        color: var(--accent-color);
+      }
+
+      .project-content p {
+        color: var(--gray-color);
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .tech-tag {
+        background-color: #1f6feb;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      /* Kontakt */
+      .contact-section {
+        background-color: var(--bg-color);
+        text-align: center;
+      }
+
+      .contact-content {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .contact-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--text-color);
+      }
+
+      .contact-content p {
+        color: var(--gray-color);
+        margin-bottom: 2rem;
+      }
+
+      .contact-button {
+        margin-top: 1rem;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--card-bg);
+        color: var(--text-color);
+        padding: 2rem 0;
+        text-align: center;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1.2rem;
+        margin: 1rem 0;
+      }
+
+      .social-links a {
+        color: var(--text-color);
+        font-size: 1.2rem;
+        transition: var(--transition);
+      }
+
+      .social-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .copyright {
+        color: var(--gray-color);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: var(--card-bg);
+          flex-direction: column;
+          padding: 1rem 0;
+          border-top: 1px solid var(--border-color);
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
         }
-        
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f5f5f5;
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+
+        .nav-links.active {
+          display: flex;
         }
-        
-        .container {
-            max-width: 800px;
-            width: 100%;
-            text-align: center;
-            padding: 40px;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+        .nav-links a {
+          padding: 10px 20px;
         }
-        
-        h1 {
-            font-size: 3.5rem;
-            color: #2c3e50;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+
+        .mobile-menu-btn {
+          display: block;
         }
-        
-        .portfolio-text {
-            font-size: 1.8rem;
-            color: #7f8c8d;
-            border-top: 2px solid #ecf0f1;
-            padding-top: 20px;
-            margin-top: 20px;
+
+        .hero {
+          padding-top: 120px;
         }
-        
-        .footer {
-            margin-top: 40px;
-            font-size: 0.9rem;
-            color: #95a5a6;
+
+        .hero h1 {
+          font-size: 2rem;
         }
-        
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .portfolio-text {
-                font-size: 1.4rem;
-            }
-            
-            .container {
-                padding: 20px;
-            }
+
+        .about-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          text-align: center;
         }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        section {
+          padding: 50px 0;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
-</head>
-<body>
-    <div class="container">
-        <h1>hallo welt</h1>
-        <p class="portfolio-text">Das ist mein Portfolio</p>
-        <div class="footer">
-            Einfache HTML-Seite | Erstellt von Bayram
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#" class="logo">Aybullah<span>Bayram</span></a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="nav-links" id="navLinks">
+            <a href="#home">Start</a>
+            <a href="#about">Über mich</a>
+            <a href="#education">Ausbildung</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projekte</a>
+            <a href="#contact">Kontakt</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>Aybullah Bayram</h1>
+        <h2>IT-Enthusiast</h2>
+        <p>
+          Durch mein Studium im Bereich IT und Internet of Things (IoT) habe ich
+          fundierte Kenntnisse in der Softwareentwicklung und Systemintegration
+          erworben. Mein Ziel ist es, dieses Wissen im Rahmen einer praxisnahen
+          Ausbildung weiter zu vertiefen und produktiv einzusetzen.
+        </p>
+        <a href="#projects" class="btn">Meine Projekte ansehen</a>
+      </div>
+    </section>
+
+    <!-- Über mich -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Über mich</h2>
+        <div class="about-content">
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+              alt="Aybullah Bayram"
+              class="about-img"
+            />
+          </div>
+          <div class="about-text">
+            <p>
+              Ich bin ein leidenschaftlicher IT-Enthusiast mit fundierten
+              Kenntnissen in Softwareentwicklung, Embedded Systems und
+              IoT-Technologien. Während meines Studiums habe ich praxisnahe
+              Erfahrungen in der Entwicklung von Softwarelösungen und der
+              Integration komplexer Systeme gesammelt.
+            </p>
+            <p>
+              Meine Stärken liegen in der analytischen Problemlösung und der
+              Teamarbeit. Ich begeistere mich für neue Technologien und habe
+              stets Freude daran, mein Wissen zu erweitern und praktisch
+              anzuwenden.
+            </p>
+          </div>
         </div>
-    </div>
-</body>
+      </div>
+    </section>
+
+    <!-- Ausbildung -->
+    <section id="education" class="education-section">
+      <div class="container">
+        <h2 class="section-title">Ausbildung & Werdegang</h2>
+        <div class="education-item">
+          <div class="education-year">2018 – 2024</div>
+          <div class="education-details">
+            <h3>Studium Internet of Things (IoT)</h3>
+            <p>
+              Schwerpunkte: Softwareentwicklung, Embedded Systems,
+              Netzwerkprotokolle sowie Systemintegration in IoT-Umgebungen
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3>Programmiersprachen</h3>
+            <ul class="skill-list">
+              <li class="skill-item"><i class="fas fa-check"></i> Python</li>
+              <li class="skill-item"><i class="fas fa-check"></i> Java</li>
+              <li class="skill-item"><i class="fas fa-check"></i> C / C++</li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> JavaScript
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> HTML / CSS
+              </li>
+            </ul>
+          </div>
+          <div class="skill-category">
+            <h3>Technologien</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <i class="fas fa-check"></i> IoT (MQTT)
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Kali Linux
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Embedded Systems
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Git / GitHub
+              </li>
+              <li class="skill-item"><i class="fas fa-check"></i> Linux</li>
+            </ul>
+          </div>
+          <div class="skill-category">
+            <h3>Soft Skills</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Teamarbeit
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Problemlösung
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Lernbereitschaft
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Analytisches Denken
+              </li>
+            </ul>
+          </div>
+          <div class="skill-category">
+            <h3>Sprachen</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Deutsch (Muttersprache)
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Türkisch (Muttersprache)
+              </li>
+              <li class="skill-item">
+                <i class="fas fa-check"></i> Englisch (B2)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projekte -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projekte</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-img">
+              <i class="fas fa-laptop-code fa-3x"></i>
+            </div>
+            <div class="project-content">
+              <h3>Website-Erstellung</h3>
+              <p>
+                Konzeption und Umsetzung responsiver Websites mit HTML, CSS und
+                JavaScript unter Berücksichtigung von Performance und
+                Benutzerfreundlichkeit.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Responsive Design</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-img">
+              <i class="fas fa-shield-alt fa-3x"></i>
+            </div>
+            <div class="project-content">
+              <h3>Netzwerksicherheit & Penetration Testing</h3>
+              <p>
+                Durchführung von Netzwerkanalysen und Sicherheitsüberprüfungen
+                mit Kali Linux, Wireshark und Nmap zur Identifikation
+                potenzieller Schwachstellen.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">Kali Linux</span>
+                <span class="tech-tag">Wireshark</span>
+                <span class="tech-tag">Nmap</span>
+                <span class="tech-tag">Netzwerksicherheit</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-img">
+              <i class="fas fa-microchip fa-3x"></i>
+            </div>
+            <div class="project-content">
+              <h3>IoT Sensor Network</h3>
+              <p>
+                Entwicklung eines verteilten Sensornetzwerks zur
+                Temperaturüberwachung auf Basis von ESP32-Mikrocontrollern und
+                MQTT.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">IoT</span>
+                <span class="tech-tag">ESP32</span>
+                <span class="tech-tag">MQTT</span>
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">Python</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <h2 class="section-title">Kontakt</h2>
+        <div class="contact-content">
+          <h3>Interesse an einer Zusammenarbeit?</h3>
+          <p>
+            Ich freue mich über neue Herausforderungen und die Möglichkeit, in
+            einem engagierten Team mitzuwirken.
+          </p>
+          <div class="contact-button">
+            <a href="mailto:bayram-a@outlook.de" class="btn">Kontaktieren</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <p class="copyright">&copy; 2024 Bayram</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        mobileMenuBtn.innerHTML = navLinks.classList.contains("active")
+          ? '<i class="fas fa-times"></i>'
+          : '<i class="fas fa-bars"></i>';
+      });
+
+      // Smooth Scrolling für Navigation
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            // Navigation schließen (mobile)
+            navLinks.classList.remove("active");
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+
+            // Zum Element scrollen
+            window.scrollTo({
+              top: targetElement.offsetTop - 70,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Header beim Scrollen ändern
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 50) {
+          header.style.boxShadow = "0 2px 15px rgba(0,0,0,0.4)";
+        } else {
+          header.style.boxShadow = "none";
+        }
+      });
+    </script>
+  </body>
 </html>
